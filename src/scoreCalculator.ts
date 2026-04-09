@@ -1,4 +1,4 @@
-interface FeedbackItem {
+export interface FeedbackItem {
   value?: number;
   isRevoked?: boolean;
 }
@@ -8,5 +8,5 @@ export function calculateScore(feedbacks: FeedbackItem[]): number {
   if (active.length === 0) return 0;
 
   const avg = active.reduce((sum, f) => sum + (f.value ?? 0), 0) / active.length;
-  return Math.round(((avg + 128) / 255) * 100);
+  return Math.min(100, Math.max(0, Math.round(((avg + 128) / 255) * 100)));
 }

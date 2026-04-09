@@ -128,4 +128,18 @@ describe("ERC8004GateActionProvider", () => {
   it("supportsNetwork returns false for non-evm", () => {
     expect(provider.supportsNetwork({ protocolFamily: "svm" } as any)).toBe(false);
   });
+
+  it("returns APPROVED when caller score exactly equals threshold", async () => {
+    mockSearchFeedback.mockResolvedValue([{ value: 50 }]);
+    vi.mocked(calculateScore).mockReturnValue(50); // exactly minScore=50
+
+    const actions = provider.getActions(mockWalletProvider);
+    const gateCheck = actions.find((a) => a.name === "gate_check")!;
+    const result = await gateCheck.invoke({
+      callerAddress: "0xCallerBoundary",
+    });
+
+    expect(result).toContain("APPROVED");
+    expect(result).toContain("50");
+  });
 });
