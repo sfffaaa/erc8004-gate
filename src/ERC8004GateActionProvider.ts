@@ -53,7 +53,7 @@ export class ERC8004GateActionProvider extends ActionProvider<EvmWalletProvider>
     const sdk = new Agent0SDK({
       chainId,
       rpcUrl,
-      walletProvider: walletProvider.getProvider(),
+      walletProvider: (walletProvider as any).getProvider?.() ?? walletProvider,
     });
 
     const agentId = `${chainId}:${args.callerAddress}`;
